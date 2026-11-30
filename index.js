@@ -260,7 +260,7 @@ async function getRelatedChapters(storyTags) {
   // Oldest to newest, so numbering stays right before we trim to the recent ones
   const sorted = result.items
     .filter(it => (it.data?.summary || "").trim())
-    .sort((a, b) => toTime(a.data?._createdDate) - toTime(b.data?._createdDate));
+    .sort((a, b) => new Date(a.data?._createdDate).getTime() - new Date(b.data?._createdDate).getTime());
 
   const chapters = sorted
     .map((item, i) => ({
