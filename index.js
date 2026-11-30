@@ -469,10 +469,20 @@ ${loreContext}`;
       systemPrompt += `\n\nLOREBOOK (world canon - do not contradict):\n${loreIntel}`;
     }
 
-    // Add related chapters
-    if (relatedChapters.length > 0) {
-      systemPrompt += `\n\nRELATED CHAPTERS FROM THIS STORY:\n`;
-      relatedChapters.forEach(ch => {
+    // Split the story bible out of the related chapters
+    const storyBibleItem = relatedChapters.find(ch => ch.title === "Story Bible");
+    const storyBible = storyBibleItem ? storyBibleItem.content : "";
+    const recentChapters = relatedChapters.filter(ch => ch.title !== "Story Bible");
+
+    // Add story bible
+    if (storyBible) {
+      systemPrompt += `\n\nSTORY BIBLE (established canon for this story - do not contradict, keep consistent):\n${storyBible}`;
+    }
+
+    // Add recent chapters
+    if (recentChapters.length > 0) {
+      systemPrompt += `\n\nRECENT CHAPTERS FROM THIS STORY:\n`;
+      recentChapters.forEach(ch => {
         systemPrompt += `[${ch.title}]\n${ch.content}\n\n`;
       });
     }
@@ -523,7 +533,8 @@ Write ONLY the chapter from your POV. No explanations, no meta-commentary. Pure 
     console.log("   Total prompt length:", systemPrompt.length, "chars");
     console.log("   Character personality:", characterContext ? "YES" : "NO");
     console.log("   Chat history:", chatHistory.length, "sessions");
-    console.log("   Related chapters:", relatedChapters.length);
+    console.log("   Recent chapters:", recentChapters.length);
+    console.log("   Story bible:", storyBible ? `YES (${storyBible.length} chars) ✅` : "NO ❌");
     console.log("   Catalyst intel:", catalystIntel ? "ENFORCED ⚡" : "NO");
     console.log("   Wraith record:", wraithRecord ? "YES" : "NO");
     console.log("   Lorebook:", loreIntel ? "YES" : "NO");
@@ -552,7 +563,8 @@ Write ONLY the chapter from your POV. No explanations, no meta-commentary. Pure 
       contextUsed: {
         characterPersonality: !!characterContext,
         chatSessions: chatHistory.length,
-        relatedChapters: relatedChapters.length,
+        relatedChapters: recentChapters.length,
+        storyBible: !!storyBible,
         catalystIntel: !!catalystIntel,
         catalystEnforced: !!catalystIntel,
         wraithRecord: !!wraithRecord,
