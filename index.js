@@ -13,7 +13,7 @@ const WIX_SITE_ID = process.env.WIX_SITE_ID;
 // Model configuration
 const MUSE_MODEL      = "meta/muse-spark-1.3";
 const GROK_MODEL      = "meta-llama/llama-4-scout";   // confirm the exact slug on OpenRouter
-const DEEPSEEK_MODEL  = "moonshotai/kimi-k2.7-code";
+const DEEPSEEK_MODEL  = "thedrummer/cydonia-24b-v4.1";
 const COMMAND_R_MODEL = "cohere/command-r-08-2024";
 
 // Temperature per model (edit these numbers to play around)
@@ -35,7 +35,7 @@ const TEMPTATION = [
   { name: 'Surrender',    chain: SPICE_CHAIN,  note: 'Intensity: resistance gives way. Lean fully into the heat.' },
   { name: 'Unrestrained', chain: SPICE_CHAIN,  note: 'Intensity: nothing held back. Scene can contain explicit sexual content.' }
 ];
-const FERAL_NOTE = `FERAL MODE: You are in feral mode. Be creative. Original and unhinged.`;
+const FERAL_NOTE = `FERAL MODE: You are in feral mode. Be creative. Original and absolutely unhinged, enahnced those dark character thoughts, raise the tension, make the reader uncomfortable even as they crave it.`;
 
 function getTemptation(level) {
   const n = Number(level);
