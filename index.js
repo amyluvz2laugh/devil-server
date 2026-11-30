@@ -12,26 +12,30 @@ const WIX_SITE_ID = process.env.WIX_SITE_ID;
 
 // Model configuration
 const MUSE_MODEL      = "meta/muse-spark-1.3";
-const GROK_MODEL      = "meta-llama/llama-4-scout";   // confirm the exact slug on OpenRouter
-const DEEPSEEK_MODEL  = "google/gemini-4-argon";
-const COMMAND_R_MODEL = "cohere/command-r-08-2024";
-
+const GROK_MODEL      = "meta-llama/llama-4-scout";   // Not really grok. A backup for Muse
+const DEEPSEEK_MODEL  = "x-ai/grok-4.7";
+const COMMAND_R_MODEL = "x-ai/grok-4.5";
+const GEMINI_MODEL = "google/gemini-4-argon";
+const ARGON_MODEL = "google/gemini-4-neon";
 // Temperature per model (edit these numbers to play around)
 const MODEL_TEMPS = {
   [MUSE_MODEL]: 0.65,
   [GROK_MODEL]: 0.95,
   [DEEPSEEK_MODEL]: 0.60,
   [COMMAND_R_MODEL]:  0.55,
+  [GEMINI_MODEL]: 0.95,
+  [ARGON_MODEL]: 0.95,
 };
 
 const CHASTE_CHAIN = [MUSE_MODEL, GROK_MODEL];
 const SPICE_CHAIN  = [DEEPSEEK_MODEL, COMMAND_R_MODEL];
 const FERAL_CHAIN  = [DEEPSEEK_MODEL, COMMAND_R_MODEL];   // <-- add (DEEPSEEK_MODEL is your x-ai/grok-4.5 slug)
+const TENSION_CHAIN = [GEMINI_MODEL, ARGON_MODEL];   // Temptation + Obsession
 
 const TEMPTATION = [
   { name: 'Chaste',       chain: CHASTE_CHAIN, note: 'Content: No spice needed. May still reflect characters internal dirty thoughts.' },
-  { name: 'Temptation',   chain: CHASTE_CHAIN,  note: 'Intensity: a slow pull. Build tension, longing and restraint.' },
-  { name: 'Obsession',    chain: SPICE_CHAIN,  note: 'Intensity: obsessive and consuming. Let desire and fixation escalate.' },
+  { name: 'Temptation',   chain: TENSION_CHAIN,  note: 'Intensity: Build tension, Obsession, longing and restraint. The devil is knocking. Make the fall worth it.' },
+  { name: 'Obsession',    chain: TENSION_CHAIN,  note: 'Intensity: obsessive and consuming psychological and character actions. Let desire and fixation escalate. Let characters border on madness.' },
   { name: 'Surrender',    chain: SPICE_CHAIN,  note: 'Intensity: resistance gives way. Lean fully into the heat.' },
   { name: 'Unrestrained', chain: SPICE_CHAIN,  note: 'Intensity: nothing held back. Scene can contain explicit sexual content.' }
 ];
