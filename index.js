@@ -236,30 +236,45 @@ async function getChatHistory(characterTags) {
 // ============================================
 // GET RELATED CHAPTERS FROM WIX
 // ============================================
+// How many of the most recent summaries Devil gets (the bible covers the rest).
+const RECENT_SUMMARY_COUNT = 6;
+
 async function getRelatedChapters(storyTags) {
   if (!storyTags || storyTags.length === 0) {
     return [];
   }
-  
+
   const storyTag = Array.isArray(storyTags) ? storyTags[0] : storyTags;
   console.log("📚 Fetching chapters with tag:", storyTag);
-  
+
   const result = await queryWixCMS("Chapters", {
     storyTag: { $eq: storyTag }
-  }, 20);
+  }, 100);
 
-  if (result.items.length > 0) {
-    console.log(`✅ Found ${result.items.length} related chapters`);
+  if (result.items.length === 0) return [];
 
-    const chapters = result.items.map((item, i) => ({
+  // Story bible lives on one of the Chapters records
+  const bibleItem = result.items.find(it => (it.data?.storyBible || "").trim());
+  const bible = bibleItem ? bibleItem.data.storyBible.trim() : "";
+
+  // Oldest to newest, so numbering stays right before we trim to the recent ones
+  const sorted = result.items
+    .filter(it => (it.data?.summary || "").trim())
+    .sort((a, b) => toTime(a.data?._createdDate) - toTime(b.data?._createdDate));
+
+  const chapters = sorted
+    .map((item, i) => ({
       title: `Chapter ${i + 1}`,
-      content: (item.data?.summary || "").substring(0, 800)
-    }));
+      content: item.data.summary.substring(0, 800)
+    }))
+    .slice(-RECENT_SUMMARY_COUNT);
 
-    return chapters;
+  if (bible) {
+    chapters.unshift({ title: "Story Bible", content: bible.substring(0, 6000) });
   }
-  
-  return [];
+
+  console.log(`✅ Sending ${chapters.length} items (bible: ${bible ? "yes" : "no"})`);
+  return chapters;
 }
 
 // ============================================
