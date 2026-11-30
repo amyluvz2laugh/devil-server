@@ -13,7 +13,7 @@ const WIX_SITE_ID = process.env.WIX_SITE_ID;
 // Model configuration
 const MUSE_MODEL      = "meta/muse-spark-1.3";
 const GROK_MODEL      = "meta-llama/llama-4-scout";   // confirm the exact slug on OpenRouter
-const DEEPSEEK_MODEL  = "thedrummer/cydonia-24b-v4.1";
+const DEEPSEEK_MODEL  = "thedrummer/unslopnemo-12b";
 const COMMAND_R_MODEL = "cohere/command-r-08-2024";
 
 // Temperature per model (edit these numbers to play around)
