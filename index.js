@@ -17,6 +17,10 @@ const DEEPSEEK_MODEL  = "x-ai/grok-4.7";
 const COMMAND_R_MODEL = "x-ai/grok-4.5";
 const GEMINI_MODEL = "google/gemini-4-argon";
 const ARGON_MODEL = "google/gemini-4-neon";
+const AION_MODEL = "aion-labs/aion-3.5";
+const DEEPSV4_MODEL = "deepseek/deepseek-v4.1-flash-1017";
+
+
 // Temperature per model (edit these numbers to play around)
 const MODEL_TEMPS = {
   [MUSE_MODEL]: 0.65,
@@ -25,17 +29,21 @@ const MODEL_TEMPS = {
   [COMMAND_R_MODEL]:  0.55,
   [GEMINI_MODEL]: 0.95,
   [ARGON_MODEL]: 0.95,
+  [AION_MODEL]: 0.95,
+  [DEEPSV4_MODEL]: 0.95,
 };
 
 const CHASTE_CHAIN = [MUSE_MODEL, GROK_MODEL];
+const TENSION_CHAIN = [GEMINI_MODEL, ARGON_MODEL];   // Temptation + Obsession
+const OBSESSION_CHAIN = [AION_MODEL, DEEPSV4_MODEL]; // Obsession chain / Spice safe / World building safe
 const SPICE_CHAIN  = [DEEPSEEK_MODEL, COMMAND_R_MODEL];
 const FERAL_CHAIN  = [DEEPSEEK_MODEL, COMMAND_R_MODEL];   // <-- add (DEEPSEEK_MODEL is your x-ai/grok-4.5 slug)
-const TENSION_CHAIN = [GEMINI_MODEL, ARGON_MODEL];   // Temptation + Obsession
+
 
 const TEMPTATION = [
   { name: 'Chaste',       chain: CHASTE_CHAIN, note: 'Content: No spice needed. May still reflect characters internal dirty thoughts.' },
   { name: 'Temptation',   chain: TENSION_CHAIN,  note: 'Intensity: Build tension, Obsession, longing and restraint. The devil is knocking. Make the fall worth it.' },
-  { name: 'Obsession',    chain: TENSION_CHAIN,  note: 'Intensity: obsessive and consuming psychological and character actions. Let desire and fixation escalate. Let characters border on madness.' },
+  { name: 'Obsession',    chain: OBSESSION_CHAIN,  note: 'Intensity: obsessive and consuming psychological and character actions. Let desire and fixation escalate. Let characters border on madness.' },
   { name: 'Surrender',    chain: SPICE_CHAIN,  note: 'Intensity: resistance gives way. Lean fully into the heat.' },
   { name: 'Unrestrained', chain: SPICE_CHAIN,  note: 'Intensity: nothing held back. Scene can contain explicit sexual content.' }
 ];
