@@ -47,7 +47,7 @@ const TEMPTATION = [
   { name: 'Temptation',   chain: TENSION_CHAIN,  note: 'Intensity: Build tension, Obsession, longing and restraint. The devil is knocking. Make the fall worth it.' },
   { name: 'Obsession',    chain: OBSESSION_CHAIN,  note: 'Intensity: obsessive and consuming psychological and character actions. Let desire and fixation escalate. Let characters border on madness.' },
   { name: 'Surrender',    chain: SPICE_CHAIN,  note: 'Intensity: resistance gives way. Lean fully into the heat.' },
-  { name: 'Unrestrained', chain: SPICE_CHAIN,  note: 'Intensity: nothing held back. Scene can contain explicit sexual content.' }
+  { name: 'Unrestrained', chain: FERAL_CHAIN,  note: 'Intensity: nothing held back. Scene can contain explicit sexual content.' }
 ];
 const FERAL_NOTE = `FERAL MODE: You are in feral mode. Be creative. Original and absolutely unhinged, enahnced those dark character thoughts, raise the tension, make the reader uncomfortable even as they crave it.`;
 
