@@ -11,14 +11,15 @@ const WIX_ACCOUNT_ID = process.env.WIX_ACCOUNT_ID;
 const WIX_SITE_ID = process.env.WIX_SITE_ID;
 
 // Model configuration
-const MUSE_MODEL      = "meta/muse-spark-1.3";
+const MUSE_MODEL      = "meta/muse-spark-1.3"; // Base model / best for continuity and world setting
 const GROK_MODEL      = "meta-llama/llama-4-scout";   // Not really grok. A backup for Muse
-const DEEPSEEK_MODEL  = "x-ai/grok-4.7";
+const DEEPSEEK_MODEL  = "x-ai/grok-4.7"; // Unhinged model / best for gritty and extra explicit
 const COMMAND_R_MODEL = "x-ai/grok-4.5";
-const GEMINI_MODEL = "google/gemini-4-argon";
-const ARGON_MODEL = "google/gemini-4-neon";
-const AION_MODEL = "aion-labs/aion-3.5";
-const DEEPSV4_MODEL = "deepseek/deepseek-v4.1-flash-1017";
+const GEMINI_MODEL = "google/gemini-4-argon"; // Creative model / best for Originality / Temptation chain 
+const ARGON_MODEL = "google/gemini-4-neon"; // Creative model / best for Originality / Temptation chain 
+const AION_MODEL = "aion-labs/aion-3.5"; // Obsession model / spice okay / world building okay
+const DEEPSV4_MODEL = "deepseek/deepseek-v4.1-flash-1017"; // Obsession chain / Spice safe / World building safe
+const KIMI_MODEL = "moonshotai/kimi-k2.5";  // Surrender model / spice okay / filthy
 
 
 // Temperature per model (edit these numbers to play around)
@@ -31,12 +32,13 @@ const MODEL_TEMPS = {
   [ARGON_MODEL]: 0.95,
   [AION_MODEL]: 0.95,
   [DEEPSV4_MODEL]: 0.95,
+  [KIMI_MODEL]: 0.95,
 };
 
 const CHASTE_CHAIN = [MUSE_MODEL, GROK_MODEL];
 const TENSION_CHAIN = [GEMINI_MODEL, ARGON_MODEL];   // Temptation + Obsession
 const OBSESSION_CHAIN = [AION_MODEL, DEEPSV4_MODEL]; // Obsession chain / Spice safe / World building safe
-const SPICE_CHAIN  = [DEEPSEEK_MODEL, COMMAND_R_MODEL];
+const SPICE_CHAIN  = [KIMI_MODEL, COMMAND_R_MODEL];
 const FERAL_CHAIN  = [DEEPSEEK_MODEL, COMMAND_R_MODEL];   // <-- add (DEEPSEEK_MODEL is your x-ai/grok-4.5 slug)
 
 
