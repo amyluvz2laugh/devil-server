@@ -19,7 +19,7 @@ const GEMINI_MODEL = "x-ai/grok-4.20-multi-agent"; // Creative model / best for 
 const ARGON_MODEL = "google/gemini-4-neon"; // Creative model / best for Originality / Temptation chain 
 const AION_MODEL = "aion-labs/aion-3.5"; // Obsession model / spice okay / world building okay
 const DEEPSV4_MODEL = "deepseek/deepseek-v4.1-flash-1017"; // Obsession chain backup / Spice safe / World building safe
-const GOOGLE_MODEL = "google/gemini-4-hydrogen";  // Surrender model / spice okay / filthy
+const GOOGLE_MODEL = "google/gemini-4-carbon";  // Surrender model / spice okay / filthy
 const COMMAND_R_MODEL = "google/gemini-3.8-flash"; // Surrender model backup/ spice okay / filthy
 
 
