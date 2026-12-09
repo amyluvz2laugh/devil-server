@@ -313,18 +313,25 @@ async function getCatalystIntel(catalystTags) {
     console.log("⚡ Fetching catalyst intel:", catalystTag);
 
     const result = await queryWixCMS("Catalyst", {
-      title: { $contains: catalystTag }
-    }, 1);
+  title: { $eq: catalystTag }
+}, 1);
 
     if (!result.items || result.items.length === 0) {
       console.log("⚠️ No catalyst intel found for tag:", catalystTag);
       return "";
     }
+    // 👇 guard goes here
+  const found = result.items[0].data;
+  if (found.title !== catalystTag) {
+    console.log(`🚨 Catalyst mismatch: asked for ${catalystTag}, got ${found.title}`);
+    return "";
+  }
 
     const catalystInfo = JSON.stringify(result.items[0].data, null, 2);
     console.log("✅ Catalyst intel:", catalystTag);
     return `=== CATALYST: ${catalystTag} ===\n${catalystInfo}`;
   }
+  
 
   const blocks = (await Promise.all(tags.map(fetchOne))).filter(Boolean);
   return blocks.join("\n\n");
