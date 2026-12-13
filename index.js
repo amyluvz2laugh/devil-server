@@ -253,7 +253,7 @@ async function getChatHistory(characterTags) {
 // GET RELATED CHAPTERS FROM WIX
 // ============================================
 // How many of the most recent summaries Devil gets (the bible covers the rest).
-const RECENT_SUMMARY_COUNT = 6;
+const RECENT_SUMMARY_COUNT = 2;
 
 async function getRelatedChapters(storyTags) {
   if (!storyTags || storyTags.length === 0) {
